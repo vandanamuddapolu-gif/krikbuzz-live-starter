@@ -54,3 +54,4 @@ TODO
 | Date | Tool | What it did |
 |---|---|---|
 | 25 Dec | Claude | Generated the starter project: Django setup, folders, Match and Ball models, README and ARCHITECTURE templates |
+| 25 Dec | Claude | Wrote play_ball in simulator.py and explained it |

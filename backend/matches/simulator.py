@@ -1,7 +1,22 @@
-"""Ball simulator logic.
+import random
 
-TODO (you write this):
-1. Pick a random result for one ball: 0, 1, 2, 3, 4, 6 or a wicket.
-2. Find the last seq for the match and add 1.
-3. Save the new Ball.
-"""
+from .models import Ball
+
+OUTCOMES = [0, 1, 2, 3, 4, 6, "W"]
+
+
+def play_ball(match):
+    result = random.choice(OUTCOMES)
+
+    last = match.balls.last()
+    if last is None:
+        seq = 1
+    else:
+        seq = last.seq + 1
+
+    is_wicket = result == "W"
+    runs = 0 if is_wicket else result
+
+    return Ball.objects.create(
+        match=match, seq=seq,
+        runs=runs, is_wicket=is_wicket)
